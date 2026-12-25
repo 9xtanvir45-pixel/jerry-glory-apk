@@ -17,6 +17,7 @@ jobs:
           for f in *.zip; do
             unzip -o "$f" -x ".github/*"
           done
+          sed -i 's|gradlePluginPortal()|gradlePluginPortal()\n        maven { url "https://chaquo.com/maven" }|' settings.gradle
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
